@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive-Landing Page</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the scroll transition */
+        .navbar {
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            /* Default state: Transparent background, light text */
+
+        }
+
+        /* Scrolled state: Solid background, dark shadow, white text on hover */
+        .navbar.scrolled-nav {
+            background-color: #ffffff;
+            /* Solid white background when scrolled */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            /* Subtle shadow for depth */
+        }
+
+        /* Hover styles for menu links - transitions needed for smooth color change */
+        .nav-link {
+            transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+
+        /* Default link hover state (when not scrolled) */
+        .nav-link:hover {
+            color: #4f46e5;
+            /* Indigo text on hover */
+            background-color: rgba(255, 255, 255, 0.1);
+            /* Light background on hover */
+        }
+
+        /* Link hover state when scrolled */
+        .scrolled-nav .nav-link:hover {
+            color: #fff;
+            /* White text on hover when scrolled */
+            background-color: rgba(75, 85, 99, 0.2);
+            /* Light gray background on hover */
+        }
+
+        /* Custom scroll content padding to ensure the fixed header doesn't hide content */
+        main {
+            padding-top: 5rem;
+            /* Space equal to header height */
+        }
+
+        /* Utility for smooth scrolling to sections */
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- NAVIGATION BAR -->
+    <nav id="navbar" class="navbar fixed top-0 left-0 right-0 z-50 p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-extrabold tracking-tight">
+                <span class="text-indigo-600">Responsive-Landing</span>Menu
+            </a>
+
+            <!-- Menu -->
+            <div class="hidden md:flex space-x-1">
+                <a href="#home" class="nav-link px-3 py-2 text-sm font-medium rounded-lg">Home</a>
+                <a href="#features" class="nav-link px-3 py-2 text-sm font-medium rounded-lg">Features</a>
+                <a href="#pricing" class="nav-link px-3 py-2 text-sm font-medium rounded-lg">Pricing</a>
+                <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium rounded-lg">Contact</a>
+                <a href="#" target="_blank"
+                    class="nav-link px-3 py-2 text-sm font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">Get
+                    Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA (Needs to be long enough to scroll) -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center">
+            <h1 class="text-5xl md:text-7xl font-bold text-gray-900 leading-tight mb-4">
+                Scroll Down to See the Magic
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl">
+                The navigation bar above is transparent by default, but it will seamlessly transition to a solid white
+                background and black text when you start scrolling.
+            </p>
+            <a href="#features"
+                class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg">
+                Start Exploring
+            </a>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-24 bg-white rounded-xl shadow-lg mb-12">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Dynamic Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-6">
+                <div class="p-6 bg-gray-50 rounded-lg shadow-md border-t-4 border-indigo-500">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Adaptive Design</h3>
+                    <p class="text-gray-600">The menu intelligently changes style based on user interaction (scroll) for
+                        better visibility against dynamic content.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-lg shadow-md border-t-4 border-indigo-500">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Fixed Position</h3>
+                    <p class="text-gray-600">Always available at the top of the viewport, ensuring users can navigate
+                        easily without needing to scroll back up.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-lg shadow-md border-t-4 border-indigo-500">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Hover Effects</h3>
+                    <p class="text-gray-600">Menu links provide clear visual feedback when hovered over, enhancing the
+                        user experience.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-24">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Simple Pricing Plans</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Plan 1 -->
+                <div
+                    class="bg-white p-8 rounded-xl shadow-2xl border border-gray-200 hover:shadow-indigo-300/50 transition-shadow">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Basic</h3>
+                    <p class="text-4xl font-extrabold text-indigo-600 mb-6">$10<span
+                            class="text-lg text-gray-500 font-medium">/mo</span></p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li>&#10003; 5 Projects</li>
+                        <li>&#10003; Basic Support</li>
+                        <li>&#10003; 1GB Storage</li>
+                    </ul>
+                    <button
+                        class="mt-8 w-full py-3 bg-gray-200 text-gray-800 rounded-lg font-semibold hover:bg-gray-300">Choose
+                        Basic</button>
+                </div>
+                <!-- Plan 2 -->
+                <div class="bg-indigo-600 p-10 rounded-xl shadow-2xl scale-105">
+                    <h3 class="text-2xl font-bold text-white mb-4">Pro</h3>
+                    <p class="text-4xl font-extrabold text-yellow-300 mb-6">$29<span
+                            class="text-lg text-indigo-200 font-medium">/mo</span></p>
+                    <ul class="space-y-3 text-indigo-100">
+                        <li>&#10003; Unlimited Projects</li>
+                        <li>&#10003; Priority Support</li>
+                        <li>&#10003; 10GB Storage</li>
+                        <li>&#10003; Custom Analytics</li>
+                    </ul>
+                    <button
+                        class="mt-8 w-full py-3 bg-white text-indigo-600 rounded-lg font-bold hover:bg-indigo-100 shadow-lg">Go
+                        Pro</button>
+                </div>
+                <!-- Plan 3 -->
+                <div
+                    class="bg-white p-8 rounded-xl shadow-2xl border border-gray-200 hover:shadow-indigo-300/50 transition-shadow">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Enterprise</h3>
+                    <p class="text-4xl font-extrabold text-indigo-600 mb-6">$99<span
+                            class="text-lg text-gray-500 font-medium">/mo</span></p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li>&#10003; All Pro Features</li>
+                        <li>&#10003; Dedicated Manager</li>
+                        <li>&#10003; Unlimited Storage</li>
+                    </ul>
+                    <button
+                        class="mt-8 w-full py-3 bg-gray-200 text-gray-800 rounded-lg font-semibold hover:bg-gray-300">Choose
+                        Enterprise</button>
+                </div>
+            </div>
+            <!-- Extra filler content to ensure a deep scroll -->
+            <div
+                class="h-96 w-full mt-16 bg-gray-100 rounded-xl flex items-center justify-center text-gray-500 text-lg">
+                More content goes here to fill the viewport height.
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Get In Touch</h2>
+            <p class="text-center text-gray-600 mb-16">We'd love to hear from you. Send us a message and we'll get back
+                to you shortly.</p>
+            <div class="max-w-lg mx-auto bg-white p-8 rounded-xl shadow-xl">
+                <form>
+                    <div class="mb-4">
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="name"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" rows="4"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-white py-12 mt-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <p>&copy; 2025 Responsive-Landing Menu Demo. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollThreshold = 50; // Distance in pixels to scroll before changing the menu style
+
+            /**
+             * Handles the scroll event to change the navigation bar's style.
+             */
+            function handleScroll() {
+                // window.scrollY or document.documentElement.scrollTop gives the current vertical scroll position
+                if (window.scrollY > scrollThreshold) {
+                    navbar.classList.add('scrolled-nav');
+                } else {
+                    navbar.classList.remove('scrolled-nav');
+                }
+            }
+
+            // Attach the function to the window's scroll event
+            window.addEventListener('scroll', handleScroll);
+
+            // Run once on load to handle cases where the page loads already scrolled down (e.g., refreshing deep links)
+            handleScroll();
+        });
+    </script>
+</body>
+
+</html>
